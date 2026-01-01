@@ -192,8 +192,8 @@ class _HomePageState extends State<HomePage> {
   void _handleStartMessage(Map<String, dynamic> msg) {
     // common
     setState(() {
-      this.gameId = msg['game_id'] as String?;
-      status = 'Joined game ${this.gameId}';
+      gameId = msg['game_id'] as String?;
+      status = 'Joined game $gameId';
       variant = msg['variant'] ?? 'classic';
     });
     if (variant == 'classic') {
@@ -205,8 +205,8 @@ class _HomePageState extends State<HomePage> {
         nextSubgrid = msg['next_subgrid'] is int ? msg['next_subgrid'] as int : null;
       });
       // update URL on web
-      if (kIsWeb && this.gameId != null) {
-        try { html.window.history.replaceState(null, '', '?game_id=${this.gameId}'); } catch (_) {}
+      if (kIsWeb && gameId != null) {
+        try { html.window.history.replaceState(null, '', '?game_id=$gameId'); } catch (_) {}
       }
     }
   }
@@ -228,7 +228,7 @@ class _HomePageState extends State<HomePage> {
             } catch (_) {}
           }
           // set local game id and connect immediately
-          this.gameId = gid;
+          gameId = gid;
           connect(gameId: gid);
 
           // show invite dialog
@@ -540,7 +540,7 @@ class _HomePageState extends State<HomePage> {
           }),
 
           if (variant == 'ultimate')
-            Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text('Forced subgrid: ${nextSubgrid != null ? nextSubgrid : "Any"}', style: const TextStyle(color: Colors.white70))),
+            Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text('Forced subgrid: ${nextSubgrid ?? "Any"}', style: const TextStyle(color: Colors.white70))),
 
           // Footer button
           Padding(
