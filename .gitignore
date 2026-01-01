@@ -1,0 +1,31 @@
+/.venv
+__pycache__/
+*.pyc
+/.idea
+.vscode
+/flutter_app/.dart_tool
+/flutter_app/.packages
+/flutter_app/build/
+
+# Python
+*.pyo
+*.pyd
+.pytest_cache/
+env/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Backend venvs
+backend/.venv/
+backend/env/
+
+# Flutter
+**/pubspec.lock
+**/.flutter-plugins
